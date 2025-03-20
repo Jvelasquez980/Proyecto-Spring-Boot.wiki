@@ -101,6 +101,52 @@ public String showPayMethodForm(Model model) {
     return "payMethod/pay-method-form";
 }
 ```
-
+Y esta es la plantilla donde esta el formulario de creación del método de pago.
 [Proyecto-Spring-Boot](https://github.com/Jvelasquez980/Proyecto-Spring-Boot/tree/dev-pruebas)/[proyecto](https://github.com/Jvelasquez980/Proyecto-Spring-Boot/tree/dev-pruebas/proyecto)/[src](https://github.com/Jvelasquez980/Proyecto-Spring-Boot/tree/dev-pruebas/proyecto/src)/[main](https://github.com/Jvelasquez980/Proyecto-Spring-Boot/tree/dev-pruebas/proyecto/src/main)/[resources](https://github.com/Jvelasquez980/Proyecto-Spring-Boot/tree/dev-pruebas/proyecto/src/main/resources)/[templates](https://github.com/Jvelasquez980/Proyecto-Spring-Boot/tree/dev-pruebas/proyecto/src/main/resources/templates)/[payMethod](https://github.com/Jvelasquez980/Proyecto-Spring-Boot/tree/dev-pruebas/proyecto/src/main/resources/templates/payMethod)
 /pay-method-form.html
+
+# Wishlist
+
+La Wishlist es una función la cual se pueden agregar componentes a una lista que tiene una selección de componentes hechas por el usuarios que en algún futuro esté interesado en comprar. Aquí esta el controlador el cual permite añadir o remover un componente de la <strong>Wishlist</strong>.
+
+[Proyecto-Spring-Boot](https://github.com/Jvelasquez980/Proyecto-Spring-Boot/tree/dev-pruebas)/[proyecto](https://github.com/Jvelasquez980/Proyecto-Spring-Boot/tree/dev-pruebas/proyecto)/[src](https://github.com/Jvelasquez980/Proyecto-Spring-Boot/tree/dev-pruebas/proyecto/src)/[main](https://github.com/Jvelasquez980/Proyecto-Spring-Boot/tree/dev-pruebas/proyecto/src/main)/[java](https://github.com/Jvelasquez980/Proyecto-Spring-Boot/tree/dev-pruebas/proyecto/src/main/java)/[com](https://github.com/Jvelasquez980/Proyecto-Spring-Boot/tree/dev-pruebas/proyecto/src/main/java/com)/[topicos](https://github.com/Jvelasquez980/Proyecto-Spring-Boot/tree/dev-pruebas/proyecto/src/main/java/com/topicos)/[proyectospring](https://github.com/Jvelasquez980/Proyecto-Spring-Boot/tree/dev-pruebas/proyecto/src/main/java/com/topicos/proyectospring)/[controllers](https://github.com/Jvelasquez980/Proyecto-Spring-Boot/tree/dev-pruebas/proyecto/src/main/java/com/topicos/proyectospring/controllers)
+/WishlistController.java
+```java
+@Controller
+@RequestMapping("/wishlist")
+public class WishlistController {
+    @Autowired
+    private WishlistService wishlistService;
+
+
+    @GetMapping
+    public String viewWishlist(HttpSession session, Model model) {
+        Client client = (Client) session.getAttribute("client");
+        Wishlist wishlist = wishlistService.getOrCreateWishlist(client);
+        model.addAttribute("wishlist", wishlist);
+        return "/wishlist/wishlist";
+    }
+
+    @PostMapping("/add/{itemId}")
+    public String addToWishlist(HttpSession session, @PathVariable Long itemId, HttpServletRequest request) {
+        Client client = (Client) session.getAttribute("client");
+
+        if (client == null) {
+            return "redirect:/login";
+        }
+
+        wishlistService.addItemToWishlist(client.getId(), itemId);
+
+        String referer = request.getHeader("Referer");
+        return "redirect:" + (referer != null ? referer : "/items");
+    }
+
+
+    @PostMapping("/remove/{itemId}")
+    public String removeFromWishlist(HttpSession session, @PathVariable Long itemId) {
+        Client client = (Client) session.getAttribute("client");
+        wishlistService.removeItemFromWishlist(client.getId(), itemId);
+        return "redirect:/wishlist";
+    }
+}
+```
