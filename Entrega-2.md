@@ -14,4 +14,7 @@
 - Reportes pdf
 ![image](https://github.com/user-attachments/assets/741f33d1-2ccd-4e7d-95f0-e044cd5c916a)
 ![image](https://github.com/user-attachments/assets/0f9130eb-63bf-47f3-9b3b-43c3f7119563)
+## Nueva arquitectura
+![image](https://github.com/user-attachments/assets/aa8c6152-9c5a-4e75-b8a0-63368df460b5)
+
 - Link: https://hardwaretech.store/
